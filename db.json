@@ -1,0 +1,256 @@
+{
+  "cuentas": [
+    {
+      "id": 1,
+      "nombre": "Scan Medic",
+      "plataforma": "google",
+      "diaRevision": 0,
+      "kpis": [
+        {
+          "nombre": "Gasto",
+          "mejorSi": "neutral"
+        },
+        {
+          "nombre": "Conversiones",
+          "mejorSi": "subir"
+        },
+        {
+          "nombre": "CPA",
+          "mejorSi": "bajar"
+        },
+        {
+          "nombre": "CTR",
+          "mejorSi": "subir"
+        },
+        {
+          "nombre": "Tasa de conversión",
+          "mejorSi": "subir"
+        },
+        {
+          "nombre": "Impr. perdidas por ranking",
+          "mejorSi": "bajar"
+        },
+        {
+          "nombre": "Pene",
+          "mejorSi": "subir"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "nombre": "Cliente 2",
+      "plataforma": "google",
+      "diaRevision": 1,
+      "kpis": [
+        {
+          "nombre": "Gasto",
+          "mejorSi": "neutral"
+        },
+        {
+          "nombre": "Conversiones",
+          "mejorSi": "subir"
+        },
+        {
+          "nombre": "CPA",
+          "mejorSi": "bajar"
+        },
+        {
+          "nombre": "CTR",
+          "mejorSi": "subir"
+        },
+        {
+          "nombre": "Tasa de conversión",
+          "mejorSi": "subir"
+        },
+        {
+          "nombre": "Impr. perdidas por ranking",
+          "mejorSi": "bajar"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "nombre": "Cliente 3",
+      "plataforma": "google",
+      "diaRevision": 2,
+      "kpis": [
+        {
+          "nombre": "Gasto",
+          "mejorSi": "neutral"
+        },
+        {
+          "nombre": "Conversiones",
+          "mejorSi": "subir"
+        },
+        {
+          "nombre": "CPA",
+          "mejorSi": "bajar"
+        },
+        {
+          "nombre": "CTR",
+          "mejorSi": "subir"
+        },
+        {
+          "nombre": "Tasa de conversión",
+          "mejorSi": "subir"
+        },
+        {
+          "nombre": "Impr. perdidas por ranking",
+          "mejorSi": "bajar"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "nombre": "Cliente 4",
+      "plataforma": "google",
+      "diaRevision": 3,
+      "kpis": [
+        {
+          "nombre": "Gasto",
+          "mejorSi": "neutral"
+        },
+        {
+          "nombre": "Conversiones",
+          "mejorSi": "subir"
+        },
+        {
+          "nombre": "CPA",
+          "mejorSi": "bajar"
+        },
+        {
+          "nombre": "CTR",
+          "mejorSi": "subir"
+        },
+        {
+          "nombre": "Tasa de conversión",
+          "mejorSi": "subir"
+        },
+        {
+          "nombre": "Impr. perdidas por ranking",
+          "mejorSi": "bajar"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "nombre": "Cliente 5",
+      "plataforma": "google",
+      "diaRevision": 4,
+      "kpis": [
+        {
+          "nombre": "Gasto",
+          "mejorSi": "neutral"
+        },
+        {
+          "nombre": "Conversiones",
+          "mejorSi": "subir"
+        },
+        {
+          "nombre": "CPA",
+          "mejorSi": "bajar"
+        },
+        {
+          "nombre": "CTR",
+          "mejorSi": "subir"
+        },
+        {
+          "nombre": "Tasa de conversión",
+          "mejorSi": "subir"
+        },
+        {
+          "nombre": "Impr. perdidas por ranking",
+          "mejorSi": "bajar"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "nombre": "Cliente 6",
+      "plataforma": "google",
+      "diaRevision": 0,
+      "kpis": [
+        {
+          "nombre": "Gasto",
+          "mejorSi": "neutral"
+        },
+        {
+          "nombre": "Conversiones",
+          "mejorSi": "subir"
+        },
+        {
+          "nombre": "CPA",
+          "mejorSi": "bajar"
+        },
+        {
+          "nombre": "CTR",
+          "mejorSi": "subir"
+        },
+        {
+          "nombre": "Tasa de conversión",
+          "mejorSi": "subir"
+        },
+        {
+          "nombre": "Impr. perdidas por ranking",
+          "mejorSi": "bajar"
+        }
+      ]
+    }
+  ],
+  "cambios": [
+    {
+      "cuentaId": 1,
+      "fecha": "2026-10-13",
+      "que": "Coloca una nueva landing page",
+      "porque": "Una landing page especifica a la keywords, aumentara el Conv rate",
+      "kpi": "Tasa de conversión",
+      "antes": "12",
+      "meta": "15",
+      "revisarEl": "2026-10-20",
+      "estado": "en_prueba",
+      "resultado": "",
+      "aprendizaje": "",
+      "id": 1
+    }
+  ],
+  "semanas": [
+    {
+      "cuentaId": 1,
+      "semana": "2026-10-05",
+      "valores": {
+        "Gasto": 23,
+        "Conversiones": 33,
+        "CPA": 1.2,
+        "CTR": 1.4,
+        "Tasa de conversión": 54,
+        "Impr. perdidas por ranking": 54,
+        "Pene": null
+      },
+      "id": 1
+    }
+  ],
+  "pendientes": [
+    {
+      "cuentaId": 1,
+      "tarea": "Revisar la cuenta nuevamente el martes",
+      "kpi": "Gasto",
+      "nota": "Notar si cambia",
+      "impacto": 2,
+      "facilidad": 2,
+      "hecho": false,
+      "creado": "2026-10-13",
+      "id": 1
+    },
+    {
+      "cuentaId": 1,
+      "tarea": "Matar a leo",
+      "kpi": "Gasto",
+      "nota": "Hola me gusta",
+      "impacto": 1,
+      "facilidad": 1,
+      "hecho": false,
+      "creado": "2026-10-13",
+      "id": 2
+    }
+  ]
+}
