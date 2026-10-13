@@ -173,6 +173,21 @@ ol {
 .sidebar-cta {
   margin-top: auto;
 }
+.salir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: -20px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+.salir:hover {
+  color: var(--brand);
+}
 .main {
   padding: 56px 48px 96px;
   min-width: 0;
@@ -1024,6 +1039,24 @@ textarea.input {
   flex: 1;
 }
 
+/* ---------- acceso ---------- */
+.acceso {
+  max-width: 400px;
+  margin: 8vh auto 0;
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: center;
+}
+.acceso-logo {
+  width: 96px;
+  margin: 0 auto;
+}
+.acceso .field {
+  text-align: left;
+}
+
 /* ---------- móvil ---------- */
 @media (max-width: 820px) {
   .app {
@@ -1043,7 +1076,8 @@ textarea.input {
     border-top: 1px solid var(--line);
   }
   .logo,
-  .sidebar-cta {
+  .sidebar-cta,
+  .salir {
     display: none;
   }
   .nav {

@@ -1,8 +1,9 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { BarChart3, BookOpen, Check, Copy, ListTodo, Sparkles, Sun, Users, WifiOff } from 'lucide-react';
-import { useState } from 'react';
-import { Button, Modal, Toasts, Vacio, ease, spring } from './components/ui';
+import { BarChart3, BookOpen, Check, Copy, ListTodo, LogOut, Sparkles, Sun, Users, WifiOff } from 'lucide-react';
+import { useState, type FormEvent } from 'react';
+import { Button, Field, Modal, Toasts, Vacio, ease, spring } from './components/ui';
 import { useStore } from './store';
+import { supabase } from './supabase';
 import { resumenParaClaude } from './utils';
 import { Bitacora } from './views/Bitacora';
 import { Cuentas } from './views/Cuentas';
@@ -19,6 +20,71 @@ const NAV = [
   { id: 'pendientes', label: 'Pendientes', icono: ListTodo },
   { id: 'cuentas', label: 'Cuentas', icono: Users },
 ] as const;
+
+/** Inicio de sesión con correo y contraseña (Supabase Auth) */
+function Login() {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [enviando, setEnviando] = useState(false);
+
+  const entrar = async (e: FormEvent) => {
+    e.preventDefault();
+    setEnviando(true);
+    setError('');
+    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    setEnviando(false);
+    if (error) setError('Correo o contraseña incorrectos.');
+  };
+
+  return (
+    <motion.form
+      className="card acceso"
+      onSubmit={entrar}
+      initial={{ opacity: 0, y: 16, scale: 0.98 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.4, ease }}
+    >
+      <img src="/logo.png" alt="Busset Agency" className="acceso-logo" />
+      <h1>Bitácora Ads</h1>
+      <p className="muted">Inicia sesión para continuar.</p>
+      <Field label="Correo">
+        <input
+          className="input"
+          type="email"
+          autoFocus
+          autoComplete="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+      </Field>
+      <Field label="Contraseña">
+        <input
+          className="input"
+          type="password"
+          autoComplete="current-password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
+      </Field>
+      <AnimatePresence>
+        {error && (
+          <motion.p
+            className="texto-warn small"
+            initial={{ opacity: 0, x: -8 }}
+            animate={{ opacity: 1, x: [0, -6, 6, -3, 0] }}
+            exit={{ opacity: 0 }}
+          >
+            {error}
+          </motion.p>
+        )}
+      </AnimatePresence>
+      <Button type="submit" disabled={!email.trim() || !password || enviando}>
+        {enviando ? 'Entrando…' : 'Entrar'}
+      </Button>
+    </motion.form>
+  );
+}
 
 function ResumenModal({ abierto, onCerrar }: { abierto: boolean; onCerrar: () => void }) {
   const { cuentas, cambios, semanas, pendientes } = useStore();
@@ -63,7 +129,7 @@ function ResumenModal({ abierto, onCerrar }: { abierto: boolean; onCerrar: () =>
 }
 
 export default function App() {
-  const { cargando, error, recargar } = useStore();
+  const { sesion, salir, cargando, error, recargar } = useStore();
   const [vista, setVista] = useState<Vista>('hoy');
   const [resumen, setResumen] = useState(false);
 
@@ -91,16 +157,25 @@ export default function App() {
             );
           })}
         </nav>
-        <Button variante="soft" className="sidebar-cta" onClick={() => setResumen(true)}>
+        <Button variante="soft" className="sidebar-cta" onClick={() => setResumen(true)} disabled={!sesion}>
           <Sparkles size={16} /> Resumen para Claude
         </Button>
+        {sesion && (
+          <button className="salir" onClick={() => void salir()} title={sesion.user.email}>
+            <LogOut size={15} /> Salir
+          </button>
+        )}
       </aside>
 
       <main className="main">
-        <button className="fab-resumen" onClick={() => setResumen(true)} aria-label="Resumen para Claude">
-          <Sparkles size={18} />
-        </button>
-        {cargando ? (
+        {sesion && (
+          <button className="fab-resumen" onClick={() => setResumen(true)} aria-label="Resumen para Claude">
+            <Sparkles size={18} />
+          </button>
+        )}
+        {sesion === null ? (
+          <Login />
+        ) : sesion === undefined || cargando ? (
           <div className="loader">
             {[0, 1, 2].map((i) => (
               <motion.span
@@ -114,7 +189,7 @@ export default function App() {
           <Vacio
             icono={WifiOff}
             titulo="No me pude conectar a la base de datos"
-            texto="Revisa que json-server esté corriendo (npm run dev) y vuelve a intentar."
+            texto={`Revisa tu conexión a internet y vuelve a intentar. Detalle: ${error}`}
             accion={<Button onClick={() => void recargar()}>Reintentar</Button>}
           />
         ) : (

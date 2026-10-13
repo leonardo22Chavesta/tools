@@ -1,5 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
+import type { Session } from '@supabase/supabase-js';
 import { api } from './api';
+import { supabase } from './supabase';
 import type { Cambio, Cuenta, Pendiente, Semana } from './types';
 
 export interface Datos {
@@ -17,6 +19,9 @@ interface Toast {
 }
 
 interface Store extends Datos {
+  /** undefined = comprobando, null = sin sesión */
+  sesion: Session | null | undefined;
+  salir: () => Promise<void>;
   cargando: boolean;
   error: string | null;
   recargar: () => Promise<void>;
@@ -35,6 +40,17 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [toasts, setToasts] = useState<Toast[]>([]);
+  const [sesion, setSesion] = useState<Session | null | undefined>(undefined);
+
+  useEffect(() => {
+    void supabase.auth.getSession().then(({ data }) => setSesion(data.session));
+    const { data } = supabase.auth.onAuthStateChange((_evento, s) => setSesion(s));
+    return () => data.subscription.unsubscribe();
+  }, []);
+
+  const salir = useCallback(async () => {
+    await supabase.auth.signOut();
+  }, []);
 
   const avisar = useCallback((texto: string) => {
     const id = Date.now() + Math.random();
@@ -60,9 +76,17 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  // carga los datos al iniciar sesión; los limpia al salir
+  const usuario = sesion?.user.id;
   useEffect(() => {
-    void recargar();
-  }, [recargar]);
+    if (sesion === undefined) return;
+    if (usuario) void recargar();
+    else {
+      setDatos(vacio);
+      setCargando(false);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [usuario, sesion === undefined, recargar]);
 
   const crear = useCallback(
     async <C extends Col,>(col: C, data: Omit<Item<C>, 'id'>) => {
@@ -71,7 +95,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         setDatos((d) => ({ ...d, [col]: [...d[col], nuevo] }) as Datos);
         return nuevo;
       } catch {
-        avisar('No se pudo guardar. ¿Está corriendo json-server?');
+        avisar('No se pudo guardar. Revisa tu conexión.');
         return null;
       }
     },
@@ -131,7 +155,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   return (
     <StoreCtx.Provider
-      value={{ ...datos, cargando, error, recargar, crear, editar, borrar, toasts, avisar }}
+      value={{ ...datos, sesion, salir, cargando, error, recargar, crear, editar, borrar, toasts, avisar }}
     >
       {children}
     </StoreCtx.Provider>

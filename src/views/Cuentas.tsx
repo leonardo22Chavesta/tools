@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowDown, ArrowUp, Download, Minus, Pencil, Plus, Trash2, Users } from 'lucide-react';
+import { ArrowDown, ArrowUp, Download, LogOut, Minus, Pencil, Plus, Trash2, Users } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import {
   Button,
@@ -154,7 +154,7 @@ function CuentaModal({ cuenta, abierto, onCerrar }: { cuenta: Cuenta | null; abi
 }
 
 export function Cuentas() {
-  const { cuentas, cambios, semanas, pendientes } = useStore();
+  const { cuentas, cambios, semanas, pendientes, sesion, salir } = useStore();
   const [editando, setEditando] = useState<Cuenta | null>(null);
   const [abierto, setAbierto] = useState(false);
   const abrir = (c: Cuenta | null) => {
@@ -252,6 +252,14 @@ export function Cuentas() {
             <Download size={15} /> Pendientes
           </Button>
         </div>
+      </section>
+
+      <section className="seccion">
+        <h2>Sesión</h2>
+        <p className="muted">Conectado como {sesion?.user.email}</p>
+        <Button variante="ghost" onClick={() => void salir()}>
+          <LogOut size={15} /> Cerrar sesión
+        </Button>
       </section>
 
       <CuentaModal cuenta={editando} abierto={abierto} onCerrar={() => setAbierto(false)} />

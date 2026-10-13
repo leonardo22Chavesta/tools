@@ -1,19 +1,16 @@
-const BASE = '/api';
+import { supabase } from './supabase';
 
-async function req<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(BASE + path, {
-    headers: { 'Content-Type': 'application/json' },
-    ...init,
-  });
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
-  return (await res.json()) as T;
+type Resultado<T> = PromiseLike<{ data: T | null; error: { message: string } | null }>;
+
+async function ok<T>(consulta: Resultado<T>): Promise<T> {
+  const { data, error } = await consulta;
+  if (error) throw new Error(error.message);
+  return data as T;
 }
 
 export const api = {
-  list: <T>(col: string) => req<T[]>(`/${col}`),
-  create: <T>(col: string, data: unknown) =>
-    req<T>(`/${col}`, { method: 'POST', body: JSON.stringify(data) }),
-  update: <T>(col: string, id: number, data: unknown) =>
-    req<T>(`/${col}/${id}`, { method: 'PATCH', body: JSON.stringify(data) }),
-  remove: (col: string, id: number) => req<unknown>(`/${col}/${id}`, { method: 'DELETE' }),
+  list: <T>(col: string) => ok<T[]>(supabase.from(col).select('*').order('id')),
+  create: <T>(col: string, data: object) => ok<T>(supabase.from(col).insert(data).select().single()),
+  update: (col: string, id: number, data: object) => ok(supabase.from(col).update(data).eq('id', id)),
+  remove: (col: string, id: number) => ok(supabase.from(col).delete().eq('id', id)),
 };
